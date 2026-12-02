@@ -164,6 +164,12 @@ footer{border-top:4px solid var(--garis);padding:20px 0 34px;color:var(--redup);
 footer .wadah{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* QR */
+#dlgLanskap .ls-hp{width:110px;height:110px;display:block;margin:0 auto 4px}
+#dlgLanskap .ls-putar{transform-origin:60px 56px;animation:lsPutar 2.4s ease-in-out infinite}
+@keyframes lsPutar{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#dlgLanskap p{margin:10px 0;font-weight:700;line-height:1.45}
+#dlgLanskap .ls-kecil{color:var(--redup);font-size:15px}
+@media (prefers-reduced-motion:reduce){#dlgLanskap .ls-putar{animation:none}}
 dialog{border:5px solid var(--garis);border-radius:26px;padding:22px;background:var(--kertas);color:var(--teks);box-shadow:10px 12px 0 rgba(0,0,0,.4);max-width:min(92vw,520px);text-align:center}
 dialog::backdrop{background:rgba(20,15,40,.6)}
 dialog h3{font-size:30px;margin-bottom:4px}
@@ -289,6 +295,14 @@ dialog h3{font-size:30px;margin-bottom:4px}
 
 <footer><div class="wadah"><span id="kaki"></span><span>Media Pembelajaran Interaktif PJOK · <a href="https://syaifudinwahid.vercel.app/" target="_blank" rel="noopener">syaifudinwahid.vercel.app</a></span></div></footer>
 
+<dialog id="dlgLanskap" aria-labelledby="lsJudul">
+  <svg class="ls-hp" viewBox="0 0 120 120" aria-hidden="true"><g class="ls-putar"><rect x="38" y="16" width="44" height="80" rx="9" fill="#FFC233" stroke="#2B1A3F" stroke-width="5"/><rect x="45" y="26" width="30" height="56" rx="3" fill="#fff"/><circle cx="60" cy="89" r="3" fill="#2B1A3F"/></g><path d="M96 40 a40 40 0 0 1 6 36" fill="none" stroke="#FF7A1F" stroke-width="6" stroke-linecap="round"/><path d="M95 72 l8 7 3-10" fill="none" stroke="#FF7A1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h3 id="lsJudul">Lebih asyik dengan HP miring!</h3>
+  <p>Belajar dengan <b>mode lanskap</b> memberi pengalaman belajar yang lebih baik: gambar, animasi gerakan, dan materi tampil lebih besar dan jelas.</p>
+  <p class="ls-kecil">Miringkan HP-mu ke samping, atau tekan tombol <b>Mode lanskap</b> di halaman materi.</p>
+  <button class="tombol tutup" id="lsTutup">Oke, mengerti!</button>
+</dialog>
+
 <dialog id="dlgQr" aria-labelledby="qrJudul">
   <h3 id="qrJudul">Pindai untuk membuka</h3>
   <div id="qrNama" style="font-weight:900;color:var(--redup)"></div>
@@ -406,6 +420,15 @@ const pid=v=>{document.documentElement.classList.toggle('pid',v);$('#tblPid').se
 pid(/[?&]pid=1/.test(location.search)||ambil('pjok-pid')==='1');
 $('#tblPid').onclick=()=>pid(!document.documentElement.classList.contains('pid'));
 const temaAwal=ambil('pjok-tema');if(temaAwal)document.documentElement.dataset.theme=temaAwal;
+/* Pop-up anjuran mode lanskap: hanya di HP posisi tegak, sekali per kunjungan */
+(function(){const d=$('#dlgLanskap');if(!d||!d.showModal)return;
+ const hp=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+ let sudah=false;try{sudah=sessionStorage.getItem('pjok-lanskap')==='1';}catch(e){}
+ if(hp&&!sudah&&matchMedia('(orientation:portrait)').matches){setTimeout(()=>{try{d.showModal();}catch(e){}},700);}
+ const tutup=()=>{try{sessionStorage.setItem('pjok-lanskap','1');}catch(e){}d.close();};
+ $('#lsTutup').onclick=tutup;d.addEventListener('click',e=>{if(e.target===d)tutup();});
+ matchMedia('(orientation:landscape)').addEventListener&&matchMedia('(orientation:landscape)').addEventListener('change',e=>{if(e.matches&&d.open)tutup();});
+})();
 $('#tblTema').onclick=()=>{const gelap=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const t=gelap?'light':'dark';document.documentElement.dataset.theme=t;simpan('pjok-tema',t);};
 });
 </script>
