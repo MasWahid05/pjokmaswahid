@@ -52,6 +52,33 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab3kelas2/"
   },
   {
+    kelas: 3, semester: 1, jenjang: "SD",
+    judul: "Ayo, Bervariasi!",
+    sub: "Bab 1–2 · Variasi Lokomotor & Nonlokomotor",
+    ringkas: "Variasi jalan, lari, lompat, loncat, lalu memutar, meliuk, mengayun, menekuk, dan menjaga keseimbangan. Ada aba-aba, pos gerak, permainan sentuh, dan kuis acak.",
+    topik: ["Bab 1–2", "Gerak Dasar"],
+    ikon: "lari", warna: "#EA580C",
+    link: "https://maswahid05.github.io/Mpibab1kelas3/"
+  },
+  {
+    kelas: 3, semester: 1, jenjang: "SD",
+    judul: "Asyik Main Bola!",
+    sub: "Bab 3 · Variasi Gerak Manipulatif",
+    ringkas: "Lemparan melambung, mendatar, dan menyusur tanah, menangkap bola, serta menendang dengan kaki dalam, luar, dan punggung kaki.",
+    topik: ["Bab 3", "Gerak Manipulatif"],
+    ikon: "bola", warna: "#2563EB",
+    link: "https://maswahid05.github.io/Mpibab3kelas3/"
+  },
+  {
+    kelas: 3, semester: 1, jenjang: "SD",
+    judul: "Pesilat Kecil!",
+    sub: "Bela Diri Pencak Silat",
+    ringkas: "Mengenal bela diri asli Indonesia, lalu sikap siap, hormat, pasang, kuda-kuda, pukulan, tendangan, dan tangkisan dengan aman.",
+    topik: ["Pencak Silat", "Bela Diri"],
+    ikon: "lari", warna: "#C0262D",
+    link: "https://maswahid05.github.io/Mpisilatkelas3/"
+  },
+  {
     kelas: 4, semester: 1, jenjang: "SD",
     judul: "Ayo, Bergerak!",
     sub: "Bab 1 · Ayo, Bergerak!",
