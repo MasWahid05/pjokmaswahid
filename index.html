@@ -45,6 +45,16 @@ button{font:inherit;cursor:pointer}
 .bilah .wadah{display:flex;align-items:center;gap:12px;min-height:64px}
 .merek{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:24px;color:var(--teks)}
 .merek svg{width:38px;height:38px;flex:none}
+.ke-profil{margin:14px 0 4px}.ke-profil .tombol{text-decoration:none;background:var(--kuning);color:#2B1A3F}
+.pembuat{margin:40px 0 10px}
+.kartu-pembuat{display:flex;align-items:center;gap:24px;text-decoration:none;color:var(--teks);background:var(--kertas);border:4px solid var(--garis);border-radius:24px;padding:20px 24px;box-shadow:7px 8px 0 var(--garis);transition:transform .15s}
+.kartu-pembuat:hover{transform:translate(-2px,-3px)}
+.kartu-pembuat img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--garis);background:var(--kuning);flex:none}
+.kecil-pembuat{color:var(--oranye);font-weight:900;letter-spacing:2px;font-size:14px}
+.isi-pembuat h2{font-size:32px;margin:2px 0 6px}
+.isi-pembuat p{margin:0 0 12px;color:var(--redup)}
+.isi-pembuat .tombol{background:var(--kuning);color:#2B1A3F}
+@media (max-width:600px){.kartu-pembuat{flex-direction:column;text-align:center}.kartu-pembuat img{width:110px;height:110px}}
 .bilah nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .tombol{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--garis);background:var(--kertas);color:var(--teks);border-radius:14px;padding:6px 14px;font-weight:900;font-size:15px;box-shadow:3px 4px 0 var(--garis);text-decoration:none;transition:transform .12s}
 .tombol:hover{transform:translateY(-2px)} .tombol:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--garis)}
@@ -186,6 +196,7 @@ dialog h3{font-size:30px;margin-bottom:4px}
     </a>
     <nav>
       <a class="tombol" href="#materi">Materi</a>
+      <a class="tombol" href="https://syaifudinwahid.vercel.app/" target="_blank" rel="noopener" title="Web profil Syaifudin Wahid, M.Pd">Profil</a>
       <button class="tombol" id="tblQrUtama" data-nama="Web Utama PJOK" title="Kode QR web ini untuk dipindai murid">QR</button>
       <button class="tombol" id="tblPid" aria-pressed="false" title="Perbesar tampilan untuk PID / TV">Mode PID</button>
       <button class="tombol" id="tblTema" aria-label="Ganti terang / gelap">Tema</button>
@@ -236,6 +247,7 @@ dialog h3{font-size:30px;margin-bottom:4px}
       <p class="motto" id="profMotto"></p>
       <p class="tentang" id="profTentang"></p>
       <div class="chips" id="profChips"></div>
+      <p class="ke-profil"><a class="tombol" href="https://syaifudinwahid.vercel.app/" target="_blank" rel="noopener">Lihat profil lengkap Syaifudin Wahid, M.Pd &rarr;</a></p>
       <div class="angka" id="profAngka"></div>
     </div>
   </section>
@@ -262,9 +274,20 @@ dialog h3{font-size:30px;margin-bottom:4px}
       <div><b>3</b><h4>Uji dan refleksi</h4><p>Kerjakan kuis dan permainan, cari kesalahan teknik, lalu isi tiket keluar untuk mendapat lencana.</p></div>
     </div>
   </section>
+<section class="pembuat" aria-labelledby="judulPembuat">
+    <a class="kartu-pembuat" href="https://syaifudinwahid.vercel.app/" target="_blank" rel="noopener">
+      <img src="https://syaifudinwahid.vercel.app/assets/wahid.webp" alt="Foto Syaifudin Wahid, M.Pd" width="140" height="140" loading="lazy">
+      <div class="isi-pembuat">
+        <div class="kecil-pembuat">DIBUAT OLEH</div>
+        <h2 id="judulPembuat">Syaifudin Wahid, M.Pd</h2>
+        <p>Guru PJOK SD &amp; SMP Jaya Manggala · Pelatih Renang &amp; Atletik · Pembuat PENJASKU dan Coach Planner.</p>
+        <span class="tombol">Kunjungi web profil &rarr;</span>
+      </div>
+    </a>
+  </section>
 </main>
 
-<footer><div class="wadah"><span id="kaki"></span><span>Media Pembelajaran Interaktif PJOK</span></div></footer>
+<footer><div class="wadah"><span id="kaki"></span><span>Media Pembelajaran Interaktif PJOK · <a href="https://syaifudinwahid.vercel.app/" target="_blank" rel="noopener">syaifudinwahid.vercel.app</a></span></div></footer>
 
 <dialog id="dlgQr" aria-labelledby="qrJudul">
   <h3 id="qrJudul">Pindai untuk membuka</h3>
