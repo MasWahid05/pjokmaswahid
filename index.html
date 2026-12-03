@@ -318,7 +318,7 @@ dialog h3{font-size:30px;margin-bottom:4px}
 (window.cmsReady||Promise.resolve()).then(function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=window.PROFIL||{}, M=(window.MATERI||[]).filter(m=>m&&m.kelas);
+const P=window.PROFIL||{}, M=(window.MATERI||[]).filter(m=>m&&m.kelas&&!m.sembunyi);
 const simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, ambil=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
 /* profil */

@@ -162,7 +162,7 @@ window.MATERI = [
 
   /* ---------- SMP ---------- */
   {
-    kelas: 7, semester: 1, jenjang: "SMP",
+    kelas: 7, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Mesin Waktu Basket",
     sub: "Sejarah Bola Basket",
     ringkas: "Menjelajah sejarah bola basket dari keranjang persik sampai sekarang, dengan kuis 15 soal dan tantangan seret-lepas.",
@@ -171,7 +171,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpisejarahbasket/"
   },
   {
-    kelas: 7, semester: 1, jenjang: "SMP",
+    kelas: 7, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Dari Keranjang ke Ring",
     sub: "Sejarah dan Gerak Dasar Bola Basket",
     ringkas: "Sejarah bola basket, menggiring, mengoper, menangkap, menembak BEEF, menguasai ruang, dan mencoba aturan yang adil.",
@@ -180,7 +180,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibasketkelas7/"
   },
   {
-    kelas: 7, semester: 1, jenjang: "SMP",
+    kelas: 7, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Naik Level!",
     sub: "Bab 1 · Meningkatkan Keterampilan Gerak",
     ringkas: "Gerak dasar ke gerak spesifik, cara tubuh belajar gerak baru, dan umpan balik visual, kinestetik, auditori, HA dan KT.",
@@ -189,7 +189,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab1kelas7/"
   },
   {
-    kelas: 7, semester: 1, jenjang: "SMP",
+    kelas: 7, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Kuasai Ruang!",
     sub: "Bab 2 · Memperagakan Strategi Gerak",
     ringkas: "Masalah taktik, konsep ruang, gerak dengan dan tanpa bola, serta memilih pertahanan zona atau satu lawan satu.",
@@ -198,7 +198,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab2kelas7/"
   },
   {
-    kelas: 7, semester: 1, jenjang: "SMP",
+    kelas: 7, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Gerak Cerdas",
     sub: "Bab 3 · Belajar Melalui Gerak",
     ringkas: "Konsep gerak, empat fase gerak, enam jenis transfer keterampilan, dan solusi masalah gerak lewat permainan kecil.",
@@ -207,7 +207,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab3kelas7/"
   },
   {
-    kelas: 8, semester: 1, jenjang: "SMP",
+    kelas: 8, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Satu Bola, Semua Bermain",
     sub: "Variasi Teknik dan Permainan Modifikasi",
     ringkas: "Operan atas kepala, crossover, lay up kanan dan kiri, merancang aturan sendiri, dan praktik RICE.",
@@ -216,7 +216,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibasketkelas8/"
   },
   {
-    kelas: 8, semester: 1, jenjang: "SMP",
+    kelas: 8, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Gerak Efektif!",
     sub: "Bab 1 · Mengefektifkan Gerak",
     ringkas: "Komponen gerak, gaya dan hukum Newton, latihan kekuatan dan power, serta analisis gerak per fase. Materi bergambar, permainan, dan kuis acak.",
@@ -225,7 +225,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab1kelas8/"
   },
   {
-    kelas: 8, semester: 1, jenjang: "SMP",
+    kelas: 8, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Ilmu Lintasan!",
     sub: "Bab 2 · Menerapkan Konsep Gerak",
     ringkas: "Gerak parabola dan proyektil, rahasia sudut lepas, serta keseimbangan dan stabilitas tubuh. Ada eksperimen kelas dan game di rumah.",
@@ -234,7 +234,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab2kelas8/"
   },
   {
-    kelas: 8, semester: 1, jenjang: "SMP",
+    kelas: 8, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Atur Strategi!",
     sub: "Bab 3 · Menyusun dan Menerapkan Strategi Gerak",
     ringkas: "Strategi dan taktik, menyusun rencana tim, menyerang dan bertahan, lalu analisis keberhasilan dengan data. Ada papan strategi.",
@@ -243,7 +243,7 @@ window.MATERI = [
     link: "https://maswahid05.github.io/Mpibab3kelas8/"
   },
   {
-    kelas: 9, semester: 1, jenjang: "SMP",
+    kelas: 9, semester: 1, jenjang: "SMP", sembunyi: true, /* disembunyikan sampai ASAS selesai */
     judul: "Liga Basket Kelas",
     sub: "Bermain, Memimpin, dan Melayani",
     ringkas: "Liga 8 tim dengan peran kapten, wasit, skorer, jurnalis, dan petugas P3K. Susun strategi dan jaga fair play.",
