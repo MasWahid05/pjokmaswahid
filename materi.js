@@ -250,5 +250,32 @@ window.MATERI = [
     topik: ["Bola Basket", "Liga Kelas"],
     ikon: "piala", warna: "#C62828",
     link: "https://maswahid05.github.io/Mpibasketkelas9/"
+    },
+  {
+    kelas: 7, semester: 1, jenjang: "SMP",
+    judul: "Basket, Voli, Silat, Bulu Tangkis & Sprint",
+    sub: "Rangkuman Materi Semester 1",
+    ringkas: "Chest pass, lay-up, passing voli, rotasi, kuda-kuda, tangkisan, pegangan raket, lob–netting–smash, dan start jongkok. Materi bergambar, game, dan kuis acak.",
+    topik: ["Bola Besar", "Silat", "Atletik"],
+    ikon: "piala", warna: "#1565C0",
+    link: "https://maswahid05.github.io/Mpisemester1kelas7/"
+  },
+  {
+    kelas: 8, semester: 1, jenjang: "SMP",
+    judul: "Permainan Bola & Raket, Kebugaran & Pergaulan Sehat",
+    sub: "Rangkuman Materi Semester 1",
+    ringkas: "Sepak bola, basket, voli, bulu tangkis, tenis meja, kebugaran terkait keterampilan, menolak pergaulan bebas dengan CLEAR, dan sportivitas.",
+    topik: ["Permainan", "Kebugaran", "Kesehatan"],
+    ikon: "piala", warna: "#16A34A",
+    link: "https://maswahid05.github.io/Mpisemester1kelas8/"
+  },
+  {
+    kelas: 9, semester: 1, jenjang: "SMP",
+    judul: "Permainan, Silat & Atletik, Senam & Kebugaran",
+    sub: "Rangkuman Materi Semester 1",
+    ringkas: "Sepak bola, basket, bola tangan, voli, bulu tangkis, tenis meja, pencak silat, lari jarak menengah, jalan cepat, senam lantai, dan program kebugaran.",
+    topik: ["Permainan", "Senam", "Kebugaran"],
+    ikon: "piala", warna: "#C62828",
+    link: "https://maswahid05.github.io/Mpisemester1kelas9/"
   }
 ];
