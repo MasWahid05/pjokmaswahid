@@ -277,5 +277,196 @@ window.MATERI = [
     topik: ["Permainan", "Senam", "Kebugaran"],
     ikon: "piala", warna: "#C62828",
     link: "https://maswahid05.github.io/Mpisemester1kelas9/"
+  },
+
+  /* ---------- SEMESTER 2 (Genap) kelas 1-9, per bab buku Kemendikdasmen ---------- */
+  {
+    kelas: 1, semester: 2, jenjang: "SD",
+    judul: "Ayo, Main Bersama!",
+    sub: "Bab 4 · Bermain Bersama",
+    ringkas: "Bermain itu seru kalau kita menaati aturan, bergiliran, dan bekerja sama. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Kerja Sama"],
+    ikon: "piala", warna: "#E8406A",
+    link: "https://maswahid05.github.io/Mpibab4kelas1/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 1, semester: 2, jenjang: "SD",
+    judul: "Aku Sehat, Aku Bugar!",
+    sub: "Bab 5 · Sehat dan Bugar",
+    ringkas: "Ayo bergerak supaya jantung sehat, otot kuat, dan badan lincah! Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Kebugaran"],
+    ikon: "jantung", warna: "#0EA371",
+    link: "https://maswahid05.github.io/Mpibab5kelas1/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 1, semester: 2, jenjang: "SD",
+    judul: "Bersih, Sehat, dan Aman!",
+    sub: "Bab 6 · Sehat dan Aman",
+    ringkas: "Belajar menjaga badan bersih, hidup sehat, dan tetap aman di jalan dan di air. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 6", "Kebersihan Diri", "Keselamatan"],
+    ikon: "jantung", warna: "#1597D6",
+    link: "https://maswahid05.github.io/Mpibab6kelas1/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 2, semester: 2, jenjang: "SD",
+    judul: "Pilih Makanan Sehatmu!",
+    sub: "Bab 4 · Pilih Makanan Sehatmu",
+    ringkas: "Kenali makanan sehat, isi piringmu dengan benar, dan baca kemasan sebelum jajan. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Gizi"],
+    ikon: "jantung", warna: "#2FA84F",
+    link: "https://maswahid05.github.io/Mpibab4kelas2/"
+  },
+  {
+    kelas: 2, semester: 2, jenjang: "SD",
+    judul: "Bergerak dengan Aman!",
+    sub: "Bab 5 · Bergerak dengan Aman",
+    ringkas: "Bermain seru dan aman di sekolah, di rumah, dan di taman. Tahu juga cara menolong saat terluka. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Keselamatan"],
+    ikon: "lari", warna: "#F2761B",
+    link: "https://maswahid05.github.io/Mpibab5kelas2/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 3, semester: 2, jenjang: "SD",
+    judul: "Tim Hebat, Kompak Bergerak!",
+    sub: "Bab 3 · Tim Hebat, Kompak Bergerak!",
+    ringkas: "Bergerak berirama, mencoba senam lantai dengan aman, lalu membuat kreasi gerak bersama tim. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 3", "Gerak Berirama", "Senam"],
+    ikon: "lari", warna: "#8E44EC",
+    link: "https://maswahid05.github.io/Mpitimkompakkelas3/"
+  },
+  {
+    kelas: 3, semester: 2, jenjang: "SD",
+    judul: "Aktif dan Sehat Setiap Hari!",
+    sub: "Bab 4 · Aktif dan Sehat Setiap Hari",
+    ringkas: "Naik level lewat sirkuit, permainan lompat, memukul bola, dan permainan bolbes. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Kebugaran", "Permainan"],
+    ikon: "jam", warna: "#F2541B",
+    link: "https://maswahid05.github.io/Mpibab4kelas3/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 3, semester: 2, jenjang: "SD",
+    judul: "Yuk, Jaga Tubuh!",
+    sub: "Bab 5 · Yuk, Jaga Tubuh!",
+    ringkas: "Kenali kebiasaan tidak sehat, pilih makanan bergizi, dan rawat cedera ringan. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Gizi", "Cedera Ringan"],
+    ikon: "jantung", warna: "#16A34A",
+    link: "https://maswahid05.github.io/Mpibab5kelas3/"
+  },
+  {
+    kelas: 4, semester: 2, jenjang: "SD",
+    judul: "Hidup yang Menyehatkan",
+    sub: "Bab 5 · Hidup yang Menyehatkan",
+    ringkas: "Atur waktu layar, pilih makanan bergizi, dan tangani cedera ringan dengan benar. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Gizi", "Cedera Ringan"],
+    ikon: "jantung", warna: "#0F9D8A",
+    link: "https://maswahid05.github.io/Mpibab5kelas4/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 5, semester: 2, jenjang: "SD",
+    judul: "Seru Bergerak di Komunitas",
+    sub: "Bab 4 · Komunitas Kesehatan",
+    ringkas: "Ikut komunitas, bergerak bersama, dan rasakan manfaatnya bagi kesehatan mental. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Kerja Sama", "Kebugaran"],
+    ikon: "piala", warna: "#1565C0",
+    link: "https://maswahid05.github.io/Mpibab4kelas5/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 5, semester: 2, jenjang: "SD",
+    judul: "Menjadi Sehat dan Aktif",
+    sub: "Bab 5 · Menjadi Sehat dan Aktif",
+    ringkas: "Seimbangkan hidup di era digital, baca label gizi, dan penuhi gizi harianmu. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Gizi"],
+    ikon: "jantung", warna: "#D9480F",
+    link: "https://maswahid05.github.io/Mpibab5kelas5/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 6, semester: 2, jenjang: "SD",
+    judul: "Bahan Bakar untuk Bergerak",
+    sub: "Bab 4 · Makanan Sehat: Bahan Bakar untuk Bergerak",
+    ringkas: "Makanan adalah bahan bakar tubuh. Susun Isi Piringku dan jadilah ahli gizi cilik. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Gizi"],
+    ikon: "jantung", warna: "#C2410C",
+    link: "https://maswahid05.github.io/Mpimakanansehatkelas6/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 6, semester: 2, jenjang: "SD",
+    judul: "Pahlawan Cilik Siap Menolong!",
+    sub: "Bab 5 · Pahlawan Cilik: Siap Menolong dan Jaga Diri",
+    ringkas: "Kenali cedera, lakukan pertolongan pertama dengan RICE, dan tahu kapan memanggil bantuan. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Pertolongan Pertama"],
+    ikon: "jantung", warna: "#C8102E",
+    link: "https://maswahid05.github.io/Mpibab5kelas6/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 7, semester: 2, jenjang: "SMP",
+    judul: "Kerja Sama dalam Sebuah Tim",
+    sub: "Bab 4 · Kerja Sama dalam Sebuah Tim",
+    ringkas: "Bangun kohesi tim, pahami peran, susun taktik, dan kelola emosi saat bertanding. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Kerja Sama", "Taktik"],
+    ikon: "piala", warna: "#1F4E9E",
+    link: "https://maswahid05.github.io/Mpibab4kelas7/"
+  },
+  {
+    kelas: 7, semester: 2, jenjang: "SMP",
+    judul: "Membugarkan Tubuh",
+    sub: "Bab 5 · Membugarkan Tubuh",
+    ringkas: "Ukur kebugaran, atur intensitas latihan, dan pahami reaksi tubuh saat bergerak. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Kebugaran"],
+    ikon: "jantung", warna: "#B4232A",
+    link: "https://maswahid05.github.io/Mpibab5kelas7/"
+  },
+  {
+    kelas: 7, semester: 2, jenjang: "SMP",
+    judul: "Memilih Hidup Sehat",
+    sub: "Bab 6 · Memilih Hidup Sehat",
+    ringkas: "Kenali risiko gaya hidup, atur penggunaan ponsel, dan rancang rencana aktivitas pribadimu. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 6", "Kebugaran", "Hidup Sehat"],
+    ikon: "jam", warna: "#0F7A5A",
+    link: "https://maswahid05.github.io/Mpibab6kelas7/"
+  },
+  {
+    kelas: 8, semester: 2, jenjang: "SMP",
+    judul: "Modifikasi, Fair Play, dan Partisipasi",
+    sub: "Bab 4 · Modifikasi, Fair Play, dan Partisipasi",
+    ringkas: "Rancang permainan modifikasi yang adil, terapkan fair play, dan ajak semua ikut serta. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Fair Play"],
+    ikon: "piala", warna: "#5B2A86",
+    link: "https://maswahid05.github.io/Mpibab4kelas8/"
+  },
+  {
+    kelas: 8, semester: 2, jenjang: "SMP",
+    judul: "Alam untuk Aktivitas Jasmani",
+    sub: "Bab 5 · Alam untuk Aktivitas Jasmani",
+    ringkas: "Bergerak di alam terbuka: manfaatnya, jenis kegiatannya, perlengkapan, dan cara tetap aman. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Aktivitas Luar Ruang"],
+    ikon: "lari", warna: "#2E7D32",
+    link: "https://maswahid05.github.io/Mpibab5kelas8/"
+  },
+  {
+    kelas: 8, semester: 2, jenjang: "SMP",
+    judul: "Gizi dan Makanan",
+    sub: "Bab 6 · Gizi dan Makanan",
+    ringkas: "Kenali kandungan makanan, hitung kalori harian, dan susun menu Isi Piringku. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 6", "Gizi"],
+    ikon: "jantung", warna: "#D9480F",
+    link: "https://maswahid05.github.io/Mpibab6kelas8/"
+  },
+  {
+    kelas: 9, semester: 2, jenjang: "SMP",
+    judul: "Pencegahan Perilaku Sedenter",
+    sub: "Bab 4 · Pencegahan Perilaku Sedenter",
+    ringkas: "Kenali perilaku sedenter, ukur waktu dudukmu, dan rancang jeda gerak yang nyata. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 4", "Kebugaran", "Hidup Sehat"],
+    ikon: "jam", warna: "#0B6E75",
+    link: "https://maswahid05.github.io/Mpibab4kelas9/"
+  },
+  {
+    sembunyi: true, /* menunggu terbit */ kelas: 9, semester: 2, jenjang: "SMP",
+    judul: "Pertolongan Pertama dalam Aktivitas Jasmani",
+    sub: "Bab 5 · Pertolongan Pertama dalam Aktivitas Jasmani",
+    ringkas: "Kuasai prinsip P3K, cegah dan kenali cedera, lalu berlatih lewat simulasi. Materi bergambar 3D, permainan, dan kuis acak.",
+    topik: ["Bab 5", "Pertolongan Pertama"],
+    ikon: "jantung", warna: "#C1121F",
+    link: "https://maswahid05.github.io/Mpibab5kelas9/"
   }
 ];

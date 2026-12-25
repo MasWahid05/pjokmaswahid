@@ -421,7 +421,7 @@ pid(/[?&]pid=1/.test(location.search)||ambil('pjok-pid')==='1');
 $('#tblPid').onclick=()=>pid(!document.documentElement.classList.contains('pid'));
 const temaAwal=ambil('pjok-tema');if(temaAwal)document.documentElement.dataset.theme=temaAwal;
 /* Pop-up anjuran mode lanskap: hanya di HP posisi tegak, sekali per kunjungan */
-(function(){const d=$('#dlgLanskap');if(!d||!d.showModal)return;
+(function(){const d=$('#dlgLanskap');if(!d||!d.showModal)return;return; /* 25 Des 2026: animasi materi kini potret, anjuran miring dimatikan */
  const hp=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
  let sudah=false;try{sudah=sessionStorage.getItem('pjok-lanskap')==='1';}catch(e){}
  if(hp&&!sudah&&matchMedia('(orientation:portrait)').matches){setTimeout(()=>{try{d.showModal();}catch(e){}},700);}
