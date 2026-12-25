@@ -85,7 +85,19 @@ window.Panggung3D=function(opsi){
   if(o.rambut==='topi'){const c=bendaT(new T.SphereGeometry(.385,28,14,0,PI*2,0,PI*.42),o.topi,.024);c.scale.set(1,1.1,.8);c.position.y=.05;kep.add(c);kep.add(taruh(bendaT(bulat(.27,.03,.2,20),o.brim,.02),0,.17,.3,.18));kep.add(taruh(bendaT(bulat(.035,.03,.035,10),o.brim,.014),0,.475,0))}
   if(o.renang){const c=bendaT(new T.SphereGeometry(.395,28,14,0,PI*2,0,PI*.43),o.topi,.024);c.scale.set(1,1.1,.8);c.position.y=.05;kep.add(c,taruh(polos(new T.SphereGeometry(.4,28,6,0,PI*2,PI*.3,PI*.05),'#ffffff'),0,.05,0));kep.children[kep.children.length-1].scale.set(1,1.1,.8);
    [-1,1].forEach(s=>kep.add(taruh(bendaT(bulat(.095,.07,.04,16),'#22304a',.014),s*.115,.255,.25,-.45,s*.2,0),taruh(bendaT(bulat(.07,.047,.03,14),'#7fe0ff',.006),s*.115,.262,.275,-.45,s*.2,0)))}
-  {const ki=new T.Group();while(kep.children.length)ki.add(kep.children[0]);ki.scale.set(.77,.77,.57);kep.add(ki)}
+  {const w=o.wr||'#2b1a12',topi=(t,s=1.05)=>{const c=bendaT(new T.SphereGeometry(.39,28,14,0,PI*2,0,PI*t),w,.02);c.scale.set(1,s,.78);c.position.y=.04;return c},b=(x,y,z,a,B,c,k,rz)=>taruh(bendaT(bulat(a,B,c,14),k||w,.018),x,y,z,0,0,rz||0);
+  if(o.rambut==='cepak')kep.add(topi(.35,1.04));
+  if(o.rambut==='ikal'){kep.add(topi(.36));for(let i=0;i<22;i++){const a=i*2.4,r=Math.sqrt((i+.5)/22),x=cos(a)*r*.38,z=sin(a)*r*.27;kep.add(b(x,.17+Math.sqrt(Math.max(0,1-r*r))*.34,z,.12,.115,.11))}}
+  if(o.rambut==='mohawk'){kep.add(topi(.3,1.02));for(let i=0;i<5;i++)kep.add(taruh(bendaT(new T.ConeGeometry(.1,.34,10),w,.02),0,.52-Math.abs(i-1.6)*.03,.17-i*.1,.35-i*.22))}
+  if(o.rambut==='bob'){kep.add(topi(.4,1.08),b(0,-.02,-.17,.37,.36,.15));[-1,1].forEach(s=>kep.add(b(s*.36,.0,.02,.085,.29,.17,w,s*.06),b(s*.15,.29,.21,.16,.07,.05,w,s*-.4)))}
+  if(o.rambut==='ekor'){kep.add(topi(.4,1.08),b(.12,.3,.215,.17,.07,.05,w,-.4),b(-.15,.29,.21,.13,.065,.05,w,.45),b(.2,.5,-.12,.07,.06,.07,o.pita),b(.38,.48,-.14,.13,.1,.1,w,-.5),b(.5,.3,-.14,.09,.17,.09,w,.2))}
+  if(o.rambut==='sanggul'){kep.add(topi(.4,1.08),b(.12,.3,.215,.16,.07,.05,w,-.42),b(-.12,.3,.215,.16,.07,.05,w,.42));[-1,1].forEach(s=>kep.add(b(s*.25,.45,-.02,.13,.125,.12),b(s*.2,.38,.02,.075,.035,.07,o.pita,s*-.6)))}
+  if(o.rambut==='kepang'){kep.add(topi(.4,1.08),b(.12,.3,.215,.17,.07,.05,w,-.42),b(-.14,.29,.21,.14,.065,.05,w,.45));for(let i=0;i<5;i++)kep.add(b(.36+(i%2)*.025,-.02-i*.105,.05+i*.02,.085-i*.007,.075,.08));kep.add(b(.37,-.52,.13,.055,.035,.055,o.pita),b(.37,-.6,.13,.045,.07,.045))}
+  if(o.rambut==='robot'){kep.add(topi(.3,1.03),taruh(bendaT(new T.CylinderGeometry(.018,.018,.2,8),w,.014),0,.53,0),b(0,.66,0,.06,.06,.06,'#ff4b3e'));[-1,1].forEach(s=>kep.add(taruh(bendaT(new T.CylinderGeometry(.09,.09,.08,16),'#4cc9ff',.016),s*.4,.02,0,0,0,PI/2)))}
+  if(o.rambut==='harimau'){[-1,1].forEach(s=>{kep.add(b(s*.25,.38,0,.12,.12,.06,o.kulit),b(s*.25,.375,.045,.07,.07,.035,'#fff3d6'));kep.add(b(s*.37,.06,.08,.02,.07,.05,'#1b1420',s*.9),b(s*.37,-.08,.08,.02,.06,.05,'#1b1420',s*1.2))});kep.add(b(0,.4,.13,.028,.1,.05,'#1b1420'),b(.11,.37,.15,.024,.08,.05,'#1b1420',-.3),b(-.11,.37,.15,.024,.08,.05,'#1b1420',.3))}
+  if(o.ikat){const r=bendaT(new T.TorusGeometry(.392,.036,10,36),o.ikat,.014);r.rotation.x=PI/2;r.scale.set(1,.79,1);r.position.y=.2;kep.add(r)}
+  if(o.kaca)[-1,1].forEach(s=>{const r=bendaT(new T.TorusGeometry(.095,.014,8,24),o.kaca,.004);r.position.set(s*.115,.03,.315);r.rotation.y=s*.22;kep.add(r)})}
+{const ki=new T.Group();while(kep.children.length)ki.add(kep.children[0]);ki.scale.set(.77,.77,.57);kep.add(ki)}
   /* badan */
   const baju=kanvasTex(256,256,c=>{c.fillStyle=o.baju;c.fillRect(0,0,256,256);c.fillStyle=o.strip;c.fillRect(0,112,256,20);c.fillStyle=o.celana;c.fillRect(0,196,256,60);c.fillStyle=HITAM;c.fillRect(0,193,256,5);
    c.beginPath();c.moveTo(104,22);c.lineTo(128,66);c.lineTo(152,22);c.closePath();c.fillStyle=o.kulit;c.fill();c.lineWidth=5;c.strokeStyle=HITAM;c.stroke();
