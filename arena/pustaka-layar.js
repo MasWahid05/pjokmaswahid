@@ -8,9 +8,9 @@
     4: ["AT", "SB BK KS VO BU SR FS TK BT", "SI SL RG PS BD", "KB PT", "SH", "RN"],
     5: ["AT SB FS", "BK VO BU TM", "PT KS BT SR TK", "KB SI RG SL PS BD", "SH", "RN"],
     6: ["AT KB SB FS BK VO BU TM KS BT TK SR", "PS BD SL SI RG", "PT", "SH", "RN"],
-    7: ["BK", "VO BT KS", "SB FS TK", "BU TM TN HK SR", "AT PS BD", "PT SI", "KB SL RG", "SH", "RN"],
-    8: ["BK", "SL RG SI", "AT SR", "FS TK BT HK", "SB VO BU TM TN", "PS BD KS", "PT SH", "KB", "RN"],
-    9: ["BK", "AT SB FS VO BT KS BU TM TN TK HK SR PS BD SL PT", "KB RG SI", "SH", "RN"] };
+    7: ["BK", "VO BT KS", "SB FS TK", "BU TM TN HK GF SR", "AT PS BD", "PT SI", "KB SL RG", "SH", "RN"],
+    8: ["BK", "SL RG SI", "AT SR", "FS TK BT HK GF", "SB VO BU TM TN", "PS BD KS", "PT SH", "KB", "RN"],
+    9: ["BK", "AT SB FS VO BT KS BU TM TN TK HK GF SR PS BD SL PT", "KB RG SI", "SH", "RN"] };
   const dariBab = (t, b) => { const c = ((BAB[t] || [])[b] || "").split(" "); return PS.kelas(t).filter(g => c.includes(g.cb)).sort((x, y) => c.indexOf(x.cb) - c.indexOf(y.cb)); };
   const tulisAngka = (v, st, tk) => tk || (Object.is(v, -0) ? 0 : v) + st;
   /* kalimat perbandingan, misalnya "Sudut lutut: yang benar 98°, yang ini 176°" */
@@ -48,5 +48,5 @@
   /* Form Check: sepuluh gerakan, benar atau salah? */
   function formCheck() { const m = M(), lihat = m.lihatSalah ??= {}, E = pilih(T(), 10, lihat), B = new Set(acak(E.map((_, i) => i)).slice(0, 4)); E.forEach(e => lihat[e.id] = (lihat[e.id] || 0) + 1);
     AL().tanya({ judul: "Form Check", soal: E.map((e, i) => Object.assign(siap(soalNilai(e, !B.has(i)), (B.has(i) ? "gb" : "gs") + e.id), { j: "bs" })), ke: "games", yakin: true, a: E[0].ad, selesai: r => W.MAIN.selesai("form", r.benar >= 9 ? 3 : r.benar >= 7 ? 2 : r.benar >= 5 ? 1 : 0, `${r.benar} dari ${r.n} gerakan kamu nilai dengan tepat.`, formCheck) }); }
-  W.ARENA.KE.pustaka = kembali; Object.assign(PS, { daftar, rinci, uji, formCheck, layarBab: (b, ke = "peta") => daftar(null, b, ke), layarSemua: () => daftar(null, -1, "games") });
+  W.ARENA.KE.pustaka = kembali; Object.assign(PS, { siap, daftar, rinci, uji, formCheck, layarBab: (b, ke = "peta") => daftar(null, b, ke), layarSemua: () => daftar(null, -1, "games") });
 })(typeof window !== "undefined" ? window : globalThis);

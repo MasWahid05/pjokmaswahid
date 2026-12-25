@@ -19,6 +19,7 @@ W.PUSTAKA_CABANG = {
   TM: ["Tenis meja", "arah bola", "bola tidak melewati net", "bola keluar meja"],
   TN: ["Tenis lapangan", "arah bola", "bola tidak melewati net", "arah bola meleset"],
   HK: ["Hoki dan woodball", "bola di depanmu", "pukulanmu lemah", "arah bola meleset"],
+  GF: ["Golf", "bolamu", "pukulanmu lemah", "arah bola meleset"],
   SR: ["Olahraga sasaran", "sasaran", "bola tidak sampai sasaran", "hasilnya meleset dari sasaran"],
   PS: ["Pencak silat", "gerak lawan", "gerakanmu lemah", "kuda-kudamu mudah goyah"],
   BD: ["Karate, taekwondo, dan judo", "gerak lawan", "seranganmu lemah", "badanmu mudah goyah"],
@@ -188,6 +189,10 @@ servistenis|Servis tenis lapangan|TN|8-9|;;|sa=Kaki kiri di depan,pt=Putar badan
 dribelhoki|Menggiring bola hoki|HK|7-9|;;bola lepas dari stik|ll=Lutut ditekuk dan pinggul rendah,tg=Badan condong di atas bola,dk=Pandang bola lalu lapangan,rp=Kaki dibuka selebar bahu,la=Kedua tangan rendah dan terpisah di stik
 pukulhoki|Memukul bola hoki|HK|7-9|;;|pt=Putar bahu saat mengayun,rp=Kaki dibuka selebar bahu,dk=Pandang bola saat memukul,ll=Lutut lentur,tg=Badan condong di atas bola
 woodball|Pukulan woodball|HK|7-9|;;|pt=Putar bahu seperti bandul,rp=Kaki dibuka selebar bahu,dk=Pandang bola sampai terpukul,ll=Lutut lentur,tg=Badan condong dari pinggul
+golfsiap|Sikap siap golf|GF|7-9|;;|rp=Kaki dibuka selebar bahu,ll=Lutut sedikit ditekuk,tg=Badan condong dari pinggul,dk=Pandang bola setelah melihat sasaran,la=Kedua tangan menggantung rendah di depan paha
+golfputt|Putting golf|GF|7-9|;bola berhenti sebelum lubang;|dk=Mata tepat di atas bola,tg=Badan condong di atas bola,ll=Lutut sedikit ditekuk,mr=Badan tenang dan hanya bahu yang mengayun,rp=Kaki dibuka selebar pinggul
+golfchip|Chipping golf|GF|7-9|;bola tidak sampai ke lubang;|pt=Bahu ikut berputar saat mengayun pendek,dk=Pandang bola sampai terpukul,ll=Lutut lentur,tg=Badan condong dari pinggul,rp=Kaki dibuka selebar pinggul
+golfayun|Ayunan penuh golf|GF|8-9|;bola tidak terbang jauh;|pt=Putar bahu ke belakang lalu ke arah sasaran,dk@.0-.52=Pandang bola sampai terpukul,rp=Kaki dibuka selebar bahu,ll=Lutut lentur,tg@.0-.52=Badan condong dari pinggul,jtx=Tumit kaki kanan terangkat di akhir ayunan
 bowling|Bola gelinding ke botol|SR|4-9|;bola berhenti sebelum botol;|ll=Tekuk lutut saat melepas bola,rp=Langkahkan kaki kiri ke depan,td2=Pandang botol,tg=Badan condong mendekati lantai
 panahan|Memanah|SR|7-9|;anak panah jatuh sebelum sasaran;|lr=Lengan busur lurus setinggi bahu,bk=Badan tegak menyamping sasaran,rp=Kaki dibuka selebar bahu,td=Pandang sasaran,mr=Berat badan sama di kedua kaki,la=Tangan penarik berhenti di dagu
 petanque|Lemparan petanque|SR|6-9|;;|ll=Lutut ditekuk dan badan rendah,sk=Lengan lurus seperti bandul,td=Pandang sasaran,jj=Kedua kaki menapak dalam lingkaran,bk=Punggung tidak membungkuk berlebihan
