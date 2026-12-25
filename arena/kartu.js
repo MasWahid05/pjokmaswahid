@@ -50,5 +50,16 @@
     ["kombo", "Kombinasi Silat", "Pencak Silat", 3, { g: "kombinasi", d: "arena" }, 1.2, "Pesilat hebat merangkai tangkisan, pukulan, dan tendangan, lalu tetap memberi hormat kepada lawan."],
     ["tari", "Penari Juara", "Gerak Berirama", 3, { g: "tari", d: "stadion" }, .9, "Gerak berirama memadukan musik, hitungan, dan kreasi gerakmu sendiri."]
   ].map(([id, n, c, r, a, u, f, x]) => ({ id, n, c, r, a, u, f, x, foto: "kartu/" + id + ".jpg" }));
-  W.KARTU = { K, LANGKA: ["Common", "Rare", "Epic", "Legendary"], BOBOT: [58, 29, 11, 2], GANTI: [10, 20, 40, 100] };
+  /* kartu event: hanya dari hadiah Weekly Event */
+  const EV = [
+    ["evlari", "Raja Lintasan", "Atletik", 3, { g: "lari", d: "stadion" }, .25, "Pelari cepat mengandalkan reaksi start, langkah yang kuat, dan ayunan lengan yang teratur."],
+    ["evsilat", "Pendekar Muda", "Pencak Silat", 3, { g: "tendangt", d: "arena" }, .9, "Pesilat sejati memakai ilmunya untuk menjaga diri, bukan untuk menyerang orang."],
+    ["evbola", "Bintang Lapangan", "Sepak Bola", 3, { g: "lambung", d: "stadion" }, .9, "Pemain hebat selalu melihat teman sebelum mengoper bola."],
+    ["evbugar", "Tubuh Baja", "Kebugaran", 3, { g: "beban", d: "stadion" }, 2, "Otot menjadi kuat saat beristirahat setelah latihan, jadi tidur cukup itu penting."],
+    ["evsenam", "Sang Penyeimbang", "Senam", 3, { g: "kapal", d: "stadion" }, 1.5, "Keseimbangan dapat dilatih setiap hari, misalnya berdiri satu kaki sambil menghitung."],
+    ["evair", "Penjelajah Air", "Renang", 3, { g: "gayabebas", d: "renang" }, .45, "Perenang yang baik membuang napas di dalam air dan mengambil napas saat menoleh."],
+    ["evtradisi", "Penjaga Tradisi", "Permainan Tradisional", 3, { g: "engklek", d: "stadion" }, .4, "Permainan tradisional melatih kelincahan, kejujuran, dan kerja sama tanpa alat mahal."],
+    ["evirama", "Jantung Irama", "Gerak Berirama", 3, { g: "tari", d: "arena" }, .4, "Bergerak mengikuti irama melatih koordinasi antara telinga, otak, dan otot."]
+  ].map(([id, n, c, r, a, u, f]) => ({ id, n, c, r, a, u, f, ev: 1, foto: "kartu/" + id + ".jpg" }));
+  W.KARTU = { EV, cari: id => K.find(k => k.id === id) || EV.find(k => k.id === id), K, LANGKA: ["Common", "Rare", "Epic", "Legendary"], BOBOT: [58, 29, 11, 2], GANTI: [10, 20, 40, 100] };
 })(typeof window !== "undefined" ? window : globalThis);
