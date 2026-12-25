@@ -1001,5 +1001,11 @@ window.Panggung3D=function(opsi){
   if(g==='ayunan'){const a=p.X||0;ayunP.rotation.z=-a}
   gerakB(tetes,d,garisB);gerakB(busa,d)};
  }
- const API={baru:(n,o)=>{if(!ORG[n]){ORG[n]=tokoh(o);siapkan(ORG[n])}},ukurGerak,atur,st,langkah,ukur,info:()=>infoR,muka:m=>utama.muka(m),mulai(){if(!jalan){jalan=true;requestAnimationFrame(putar)}},henti(){jalan=false},G,RALI,SOLO,ada:g=>!!(G[g]||RALI[g]||SOLO[g]),R,lompatKe(){st.awal=1;st.pz=0;st.px=st.py=undefined}};
+ /* potret tokoh tanpa latar (untuk sprite game): nama tokoh, gerak, waktu, arah hadap, ukuran */
+ function POTRET(nm,g,t,hadap,w,h,o){o=o||{};const k=ORG[nm],S=2,rt=new T.WebGLRenderTarget(w*S,h*S);rt.texture.encoding=T.sRGBEncoding;const lihat=sc.children.map(c=>[c,c.visible]),bg=sc.background,fg=sc.fog,pos=k.g.position.clone(),rot=k.g.rotation.clone(),ps=k.g.scale.x;
+  sc.children.forEach(c=>{if(!c.isLight&&c!==k.g)c.visible=false});k.g.visible=true;k.pegang(null);sc.background=null;sc.fog=null;k.muka(o.muka||'biasa');const p=G[g](t);p.toleh=o.toleh||0;p.kamera=0;p.muka=o.muka||'biasa';p.tr=undefined;k.g.scale.setScalar(k.skala);letak(k,0,0,hadap,p);k.pose(p,0);k.g.updateMatrixWorld(true);
+  const c2=new T.PerspectiveCamera(24,w/h,.1,60),lb=o.tinggi||2.5,dz=lb/2/Math.tan(12*PI/180);c2.position.set(0,(o.cy||1.15)+(o.atas||0),dz);c2.lookAt(0,o.cy||1.15,0);const ca=new T.Color(),al=R.getClearAlpha();R.getClearColor(ca);R.setClearColor(0,0);const th=R.shadowMap.enabled;R.setRenderTarget(rt);R.clear();R.render(sc,c2);const b=new Uint8Array(w*S*h*S*4);R.readRenderTargetPixels(rt,0,0,w*S,h*S,b);R.setRenderTarget(null);R.setClearColor(ca,al);rt.dispose();
+  const a=document.createElement('canvas');a.width=w*S;a.height=h*S;const q=a.getContext('2d'),im=q.createImageData(w*S,h*S),br=w*S*4;for(let y=0;y<h*S;y++)im.data.set(b.subarray(y*br,(y+1)*br),(h*S-1-y)*br);q.putImageData(im,0,0);const z=document.createElement('canvas');z.width=w;z.height=h;const zc=z.getContext('2d');zc.imageSmoothingQuality='high';zc.drawImage(a,0,0,w,h);
+  lihat.forEach(([c,v])=>c.visible=v);sc.background=bg;sc.fog=fg;k.g.position.copy(pos);k.g.rotation.copy(rot);k.g.scale.setScalar(ps);k.muka('biasa');return z}
+ const API={baru:(n,o)=>{if(!ORG[n]){ORG[n]=tokoh(o);siapkan(ORG[n])}},potret:POTRET,ukurGerak,atur,st,langkah,ukur,info:()=>infoR,muka:m=>utama.muka(m),mulai(){if(!jalan){jalan=true;requestAnimationFrame(putar)}},henti(){jalan=false},G,RALI,SOLO,ada:g=>!!(G[g]||RALI[g]||SOLO[g]),R,lompatKe(){st.awal=1;st.pz=0;st.px=st.py=undefined}};
  return API};

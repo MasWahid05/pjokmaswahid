@@ -15,7 +15,7 @@
   const butuh = l => 100 + (l - 1) * 40;
   function level(exp) { let l = 1, e = exp | 0; while (e >= butuh(l)) { e -= butuh(l); l++; } return { l, isi: e, maks: butuh(l) }; }
   const BATAS = 400; // EXP harian dari layar; misi lapangan tidak dibatasi
-  function beriExp(m, n, hari, lapangan) { if (m.hari !== hari) { m.hari = hari; m.expHari = 0; m.mainHari = 0; m.quest = {}; }
+  function beriExp(m, n, hari, lapangan) { if (m.hari !== hari) { m.hari = hari; m.expHari = 0; m.mainHari = 0; m.petiHari = 0; m.quest = {}; }
     const d = lapangan ? n : Math.max(0, Math.min(n, BATAS - (m.expHari || 0))); m.exp += d; m.expSeason = (m.expSeason || 0) + d; if (!lapangan) m.expHari = (m.expHari || 0) + d; return d; }
   const resetSeason = total => Math.floor(total / 2);
   const SEASON = [{ n: "Preseason", t: "Pemanasan sebelum season pertama", akhir: "2027-01-03" }, { n: "Season 1: Rise of Speed", t: "Tema lari dan atletik", akhir: "2027-03-31" }, { n: "Season 2: Power of Unity", t: "Tema permainan tim", akhir: "2027-06-30" }];
@@ -33,5 +33,20 @@
   const TIM = [["Red Hawks", "#ff4b3e"], ["Blue Sharks", "#1e9bff"], ["Green Cobras", "#1fbf75"], ["Yellow Tigers", "#ffc21f"]];
   function gelar(L) { const top = (f, min) => { const x = L.map(m => [f(m), m]).filter(x => x[0] >= min).sort((a, b) => b[0] - a[0])[0]; return x && x[1].id; };
     return { "The Conqueror": top(m => m.bintang, 1), "Ruler of the Field": top(m => m.misiSah || 0, 1), "Lightning Brain": top(m => m.nBenar >= 10 ? 1000 - m.wBenar / m.nBenar : 0, 1), "The Unbreakable": top(m => m.hariMain || 0, 2) }; }
-  W.INTI = { RANK, ROM, AMAN, PUNCAK, pangkat, hasilRanked, level, butuh, BATAS, beriExp, resetSeason, SEASON, season, acak, siapSoal, ambil, nilaiJawab, questHari, GERAK, TIM, gelar };
+  // Peti Hadiah: tiap 3 permainan berhasil = 1 peti, paling banyak 4 peti sehari. Tidak pernah dijual.
+  const PETI = 3, PETI_MAKS = 4;
+  const lengkapi = m => { for (const [k, v] of Object.entries({ peti: 0, petiIsi: 0, petiHari: 0, streak: 0, sejakEpic: 0 })) m[k] ??= v; m.kartu ??= {}; m.rekor ??= {}; m.salah ??= []; return m; };
+  function isiPeti(m) { if (m.petiHari >= PETI_MAKS) return false; if (++m.petiIsi >= PETI) { m.petiIsi = 0; m.petiHari++; m.peti++; return true; } return false; }
+  // peti kesepuluh tanpa Epic pasti berisi Epic atau lebih; kartu kembar ditukar koin
+  function bukaPeti(m, KT, r = Math.random) { if (m.peti < 1) return null; m.peti--; let x = r() * 100, l = 0; while (l < 3 && x >= KT.BOBOT[l]) x -= KT.BOBOT[l++]; if (l < 2 && m.sejakEpic >= 9) l = 2; m.sejakEpic = l >= 2 ? 0 : m.sejakEpic + 1;
+    const L = KT.K.filter(k => k.r === l), k = L[Math.floor(r() * L.length)], kembar = !!m.kartu[k.id]; m.kartu[k.id] = (m.kartu[k.id] || 0) + 1; const koin = 10 + Math.floor(r() * 16) + (kembar ? KT.GANTI[l] : 0); m.koin += koin; return { k, kembar, koin }; }
+  // Login Streak: absen tidak menghapus hitungan
+  const STREAK = [10, 15, 20, "peti", 25, 30, "peti"];
+  function klaimStreak(m, hari) { if (m.klaim === hari) return null; m.klaim = hari; const h = STREAK[m.streak++ % 7]; if (h === "peti") m.peti++; else m.koin += h; return h; }
+  // Soal Balas Dendam: soal yang salah muncul lagi mulai besok
+  function catatSalah(m, q, hari) { const x = m.salah.find(s => s.q === q); if (x) x.h = hari; else { m.salah.push({ q, h: hari }); if (m.salah.length > 60) m.salah.shift(); } }
+  const siapBalas = (m, hari) => m.salah.filter(s => s.h < hari);
+  function cariSoal(A, q) { for (let b = 0; b < A.length; b++) { const s = A[b].kuis.find(x => x.q === q) || A[b].bs.find(x => x.q === q); if (s) return siapSoal(s, b); } return null; }
+  const tiga = s => { if (s.o.length <= 3) return s; const b = s.o[s.b], o = acak([b, ...acak(s.o.filter(x => x !== b)).slice(0, 2)]); return Object.assign({}, s, { o, b: o.indexOf(b) }); };
+  W.INTI = { PETI, PETI_MAKS, lengkapi, isiPeti, bukaPeti, STREAK, klaimStreak, catatSalah, siapBalas, cariSoal, tiga, RANK, ROM, AMAN, PUNCAK, pangkat, hasilRanked, level, butuh, BATAS, beriExp, resetSeason, SEASON, season, acak, siapSoal, ambil, nilaiJawab, questHari, GERAK, TIM, gelar };
 })(typeof window !== "undefined" ? window : globalThis);
