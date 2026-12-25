@@ -1,0 +1,75 @@
+/* PAHAM: sistem "Paham Dulu, Baru Menang". Bagian atas aturan murni (bisa diuji tanpa layar), bagian bawah layar materi.
+   Satu materi = satu kartu bab. m.paham["bab-kartu"] = { y: nilai benar, b, s: jumlah benar/salah, r: 5 jawaban terakhir, k: tangga ulang, j: tanggal ulang, h: hari terakhir dihitung } */
+(function (W) {
+  const JARAK = [1, 3, 7, 14], TK = ["Belum", "Mulai Paham", "Kuasai"], CEPAT = 3;
+  const tambahHari = (h, n) => { const [a, b, c] = h.split("-").map(Number), d = new Date(Date.UTC(a, b - 1, c + n)); return d.toISOString().slice(0, 10); };
+  const ambilP = (m, b, c) => ((m.paham ??= {})[b + "-" + c] ??= { y: 0, b: 0, s: 0, r: "", k: 0, j: "", h: "" });
+  /* 0 Belum, 1 Mulai Paham, 2 Kuasai */
+  function tingkat(m, b, c) { const p = (m.paham || {})[b + "-" + c]; if (!p || p.y < 1.5) return 0; const n = [...p.r].filter(x => x === "1").length; if (n < p.r.length * .5) return 0; return p.k >= 1 ? 2 : 1; }
+  /* bobot: 1 yakin, 0.5 memakai petunjuk, 0 tebakan cepat */
+  function catat(m, b, c, ok, bobot, hari) { if (c === undefined || c < 0 || b < 0) return; const p = ambilP(m, b, c), lama = tingkat(m, b, c); if (ok) p.b++; else p.s++;
+    if (ok && !bobot) return; p.r = (p.r + (ok ? "1" : "0")).slice(-5); if (ok) { p.y = Math.min(20, p.y + bobot); if (p.j && p.j <= hari && bobot >= .5) { p.k = Math.min(JARAK.length - 1, p.k + 1); p.j = tambahHari(hari, JARAK[p.k]); } } else if (p.j) { p.k = 0; p.j = tambahHari(hari, 1); }
+    if (!p.j && tingkat(m, b, c) > 0) { p.k = 0; p.j = tambahHari(hari, JARAK[0]); } p.h = hari; return tingkat(m, b, c) - lama; }
+  const ulang = (m, A, hari) => Object.entries(m.paham || {}).filter(([k, p]) => { const [b, c] = k.split("-").map(Number); return p.j && p.j <= hari && A[b] && A[b].materi[c]; }).sort((x, y) => x[1].j < y[1].j ? -1 : 1).map(([k]) => k.split("-").map(Number));
+  const ringkas = (m, A, b) => { const n = [0, 0, 0]; A[b].materi.forEach((_, c) => n[tingkat(m, b, c)]++); return { belum: n[0], mulai: n[1], kuasai: n[2], n: A[b].materi.length }; };
+  const lemah = (m, A, b) => A[b].materi.map((_, c) => c).filter(c => !tingkat(m, b, c));
+  const siapBoss = (m, A, b) => !!(m.tahap || {})[b + "boss"] || !lemah(m, A, b).length;
+  /* lulus tahap: minimal 80% benar */
+  const bintang = (b, n) => !n ? 0 : b >= n ? 3 : b < Math.ceil(n * .8 - 1e-9) ? 0 : b === n - 1 ? 2 : 1;
+  /* waktu baca paling cepat yang masih masuk akal, dalam detik */
+  const waktuBaca = q => { const t = [q.q, ...(q.o || [])].join(" ").split(/\s+/).length; return Math.min(3.2, .5 + t * .07); };
+  const kilat = (q, lama) => lama < waktuBaca(q);
+  /* catatan tebakan untuk laporan guru */
+  function catatTebak(m, q, ok, lama) { const t = m.tebak ??= { n: 0, t: 0, u: 0 }; t.t++; const k = kilat(q, lama); if (k && !ok) { t.n++; t.u++; } else if (ok && !k || !k) t.u = 0; return k; }
+  const persenTebak = m => { const t = m.tebak; return t && t.t >= 12 ? Math.round(t.n / t.t * 100) : null; }, seringTebak = m => (persenTebak(m) ?? 0) >= 20;
+
+  W.PAHAM = { JARAK, TK, CEPAT, tambahHari, tingkat, catat, ulang, ringkas, lemah, siapBoss, bintang, waktuBaca, kilat, catatTebak, persenTebak, seringTebak };
+  if (!W.document) return;
+
+  /* ================= layar ================= */
+  const R = () => W.ARENA, AL = () => R().alat, bank = () => AL().bank(), acak = a => W.SOAL.acak(a);
+  /* membacakan teks dengan suara perangkat */
+  let bicara = null; const adaSuara = () => "speechSynthesis" in W, diam = () => { if (adaSuara() && bicara) { bicara = null; speechSynthesis.cancel(); } };
+  function bacakan(t) { if (!adaSuara()) return; if (bicara) return diam(); const V = speechSynthesis.getVoices(), v = V.find(x => /^(id|in)\b/i.test(x.lang)); if (V.length && !v) return R().pesan("Suara Bahasa Indonesia belum terpasang di perangkat ini."); const u = new SpeechSynthesisUtterance(t); u.lang = "id-ID"; if (v) u.voice = v; u.rate = .92; u.onend = u.onerror = () => { bicara = null; }; bicara = u; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  const tmbSuara = () => adaSuara() ? `<button type="button" class="kecil bca">${GB.ikon("suara")} Bacakan</button>` : "";
+  const pasangSuara = (el, f) => { const b = el && el.querySelector(".bca"); if (b) b.onclick = () => bacakan(f()); };
+  const teksKartu = x => [x.j, x.i, ...x.r.map(r => r[1] ? r[0] + ": " + r[1] : r[0])].join(". ");
+
+  /* isi kartu; baris sr disorot */
+  const isiKartu = (x, sr = -1) => { const e = R().esc; return `<p class="inti">${e(x.i)}</p><ul class="poin">${x.r.slice(0, 6).map((r, i) => `<li class="${i === sr ? "sorot" : ""}"><b>${e(r[0])}</b>${r[1] ? ": " + e(r[1]) : ""}</li>`).join("")}</ul>`; };
+  const kartuSoal = q => q && q.bab >= 0 && q.mt >= 0 && R().A[q.bab] ? R().A[q.bab].materi[q.mt] : null;
+  /* baris kartu yang menjawab soal ini */
+  const sorot = q => { const x = kartuSoal(q), e = R().esc; if (!x) return ""; const r = x.r[q.br]; return `<div class="srk"><small>Dari kartu materi: ${e(x.j)}</small><p>${r && r[1] ? `<mark><b>${e(r[0])}</b>: ${e(r[1])}</mark>` : `<mark>${e(x.i)}</mark>`}</p></div>`; };
+  const petunjuk = q => { const x = kartuSoal(q); return x ? `Ingat kartu <b>${R().esc(x.j)}</b>. ${R().esc(x.i)}` : "Baca soalnya sekali lagi, lalu buang pilihan yang pasti salah."; };
+
+  /* berhenti sejenak setelah beberapa tebakan cepat */
+  function jeda(q, lanjut) { const m = AL().M(); m.tebak.u = 0; R().simpan(); const x = kartuSoal(q) || (q.bab >= 0 && R().A[q.bab] ? R().A[q.bab].materi[0] : null), d = document.createElement("div"); d.className = "naik jda"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Baca dulu"); let s = W.__UJI_CEPAT ? 0 : 6;
+    d.innerHTML = `<div class="kt"><h2>Pelan-pelan dulu</h2><p>Beberapa jawabanmu masuk sangat cepat dan belum tepat. ${x ? "Baca kartu ini, lalu lanjutkan." : "Baca soalnya sampai selesai, lalu lanjutkan."}</p>${x ? `<h3>${R().esc(x.j)}</h3>${isiKartu(x, q.br)}` : ""}<button class="tb u" ${s ? "disabled" : ""}>${s ? "Lanjut dalam " + s : "Lanjut"}</button></div>`; document.getElementById("app").append(d); const b = d.querySelector(".tb"), t = setInterval(() => { if (!d.isConnected) return clearInterval(t); s--; if (s <= 0) { clearInterval(t); b.disabled = false; b.textContent = "Lanjut"; b.focus(); } else b.textContent = "Lanjut dalam " + s; }, 1000); b.onclick = () => { clearInterval(t); d.remove(); lanjut(); }; }
+
+  /* soal yang dibuat dari satu kartu; hindari = kunci yang baru saja dipakai */
+  function soalKartu(b, c, n = 1, hindari = []) { const m = AL().M(), L = bank().filter(g => g.bab === b && g.mt === c && g.j === "kartu"), C = L.length > 3 ? L : [...L, ...bank().filter(g => g.bab === b && g.mt === c && [...W.SOAL.PILIHAN, "bs"].includes(g.j))]; const S = C.map(g => [(hindari.includes(g.k) ? 99 : 0) + (m.lihat[g.k] || 0) + Math.random() * .9, g]).sort((x, y) => x[0] - y[0]).slice(0, n).map(x => x[1]); return S.map(g => W.SOAL.dariKunci(bank(), g.k)); }
+
+  /* Learn aktif: baca kartu, lalu jawab satu tantangan tanpa melihat kartunya */
+  function belajar(b, dari) { const m = AL().M(), A = R().A, X = A[b].materi, { $, esc, layar, kepala, simpan } = R(), ulangi = !!m.tahap[b + "belajar"]; let i = dari ?? (ulangi ? 0 : Math.min((m.lanjut ??= {})[b] || 0, X.length - 1)), salah = 0, pakai = [];
+    layar(`<div class="hal">${kepala(A[b].judul, "peta")}<div class="tgk" aria-hidden="true">${X.map(() => "<i></i>").join("")}</div><div class="main"><div class="pg"></div><div id="mt"></div></div></div>`); AL().saatKeluar(diam); const mt = $("#mt");
+    const adegan = x => { const a = Object.assign({}, x.a); delete a.k; AL().pasang($(".pg"), a, m); }, tg = () => R().$$(".tgk i").forEach((e, k) => e.className = k < i ? "su" : k === i ? "ki" : "");
+    const kartu = (sr = -1) => { const x = X[i]; diam(); tg(); mt.innerHTML = `<div class="info"><span>Kartu ${i + 1} dari ${X.length}</span>${tmbSuara()}</div><h2 style="font-size:26px;margin:6px 0 10px">${esc(x.j)}</h2>${sr > -2 && sr !== -1 ? `<p class="pgt">Jawabannya ada di bagian yang disorot. Baca lagi, lalu coba soal lain.</p>` : ""}${isiKartu(x, sr)}<div style="display:flex;gap:10px">${i ? `<button class="tb" id="mu">Sebelumnya</button>` : ""}<button class="tb u" id="la" style="flex:1">Siap, beri tantangan</button></div>`; pasangSuara(mt, () => teksKartu(x)); adegan(x); if (i) $("#mu").onclick = () => { i--; kartu(); }; $("#la").onclick = () => { R().S.klik(); tantang(); }; };
+    const tantang = () => { diam(); const q = soalKartu(b, i, 1, pakai)[0]; pakai = [...pakai, q.kunci].slice(-4); mt.innerHTML = `<div class="info"><span>Tantangan kartu ${i + 1}</span>${tmbSuara()}</div><h2 class="tnt">${esc(q.q)}</h2><div class="kj"></div><div class="ks" aria-live="polite"></div>`; mt.classList.add("soal"); pasangSuara(mt, () => [q.q, ...(q.o || [])].join(". ")); const t0 = performance.now(); AL().kotakSoal($(".kj"), q, (ok, inf) => { mt.classList.remove("soal"); const jd = AL().nilai(m, q, ok, Object.assign({ lama: (performance.now() - t0) / 1000 }, inf)); AL().gerak(ok ? AL().senang() : { g: "sedih" }, m, Object.assign({}, X[i].a, { k: undefined })); ok ? R().S.ya() : R().S.tidak(); if (!ok) salah++; $(".ks").innerHTML = `<div class="ket"><b>${ok ? "Benar!" : "Belum tepat."}</b>${esc(q.e || "")}</div><button class="tb u" id="la" style="margin-top:12px;width:100%">${ok ? i < X.length - 1 ? "Kartu berikutnya" : "Selesai belajar" : "Baca lagi kartunya"}</button>`; const bt = $("#la"), maju = () => { R().S.klik(); if (!ok) { kartu(q.br ?? -2); return; } i++; (m.lanjut ??= {})[b] = i; simpan(); if (i < X.length) { kartu(); scrollTo(0, 0); } else { delete m.lanjut[b]; AL().lulus(b, "belajar", salah ? salah > 2 ? 1 : 2 : 3, 0, 0, "Kamu membaca semua kartu bab ini dan menjawab setiap tantangannya."); } }; bt.focus({ preventScroll: true }); bt.scrollIntoView({ block: "nearest", behavior: "smooth" }); bt.onclick = () => jd ? jeda(q, maju) : maju(); }, { yakin: true }); };
+    kartu(); }
+
+  /* daftar materi satu bab */
+  const cap = t => `<span class="cp c${t}">${TK[t]}</span>`, meter = (m, b) => { const r = ringkas(m, R().A, b); return `<button class="mtr" data-mt="${b}"><span class="mtb" aria-hidden="true">${R().A[b].materi.map((_, c) => `<i class="c${tingkat(m, b, c)}"></i>`).join("")}</span><span>${r.kuasai === r.n ? "Semua materi sudah kamu kuasai" : `${r.n - r.belum} dari ${r.n} materi sudah dipahami`}</span></button>`; };
+  function materi(b, terkunci = false) { const m = AL().M(), A = R().A, { esc, layar, kepala, $, $$ } = R(), L = lemah(m, A, b); layar(`<div class="hal">${kepala("Materi " + A[b].judul, "peta")}${terkunci ? `<div class="kt knb">${GB.monster(A[b].jr, 1, AL().warnaBoss(b))}<div><h2>${esc(A[b].boss)} belum bisa dilawan</h2><p>Pahami dulu ${L.length} materi yang masih bertanda Belum. Latihannya singkat, dan soalnya berbeda setiap kali.</p></div></div>` : ""}${L.length && m.tahap[b + "belajar"] ? `<button class="tb u" id="ltk" style="margin-bottom:14px">Latih materi yang belum paham (${L.length})</button>` : ""}<div class="dmt">${A[b].materi.map((x, c) => `<button data-c="${c}"><b>${esc(x.j)}</b>${cap(tingkat(m, b, c))}</button>`).join("")}</div><p class="redup" style="margin-top:14px">Mulai Paham: kamu menjawab benar beberapa kali. Kuasai: kamu masih ingat di hari yang berbeda.</p></div>`);
+    $$("[data-c]").forEach(e => e.onclick = () => { R().S.klik(); baca(b, +e.dataset.c); }); const l = $("#ltk"); if (l) l.onclick = () => latih(b, L); }
+  function baca(b, c) { const m = AL().M(), x = R().A[b].materi[c], { esc, layar, kepala, $ } = R(), a = Object.assign({}, x.a); delete a.k; layar(`<div class="hal">${kepala(x.j, "peta")}<div class="main"><div class="pg"></div><div id="mt"><div class="info">${cap(tingkat(m, b, c))}${tmbSuara()}</div>${isiKartu(x)}<div class="tl"><button class="tb u" id="lt1">Latih materi ini</button><button class="tb" id="km">Semua materi</button></div></div></div></div>`); AL().saatKeluar(diam); pasangSuara($("#mt"), () => teksKartu(x)); AL().pasang($(".pg"), a, m); $("#lt1").onclick = () => latih(b, [c]); $("#km").onclick = () => materi(b); }
+  /* latihan pendek untuk materi pilihan */
+  function latih(b, L) { const m = AL().M(), n = L.length === 1 ? 4 : L.length > 5 ? 1 : 2, soal = acak(L.slice(0, 10).flatMap(c => soalKartu(b, c, n))); AL().tanya({ judul: "Practice", soal, ke: "peta", yakin: true, a: { g: "siap", d: "lapangan" }, selesai: r => { const s = L.filter(c => !tingkat(m, b, c)).length; AL().hasil({ m, judul: s ? "Keep Going!" : "Got It!", kalah: !r.benar, teks: `${r.benar} dari ${r.n} benar. ${s ? `${s} materi masih perlu dilatih.` : "Materi ini sudah mulai kamu pahami."}`, ekstra: `<button class="tb h" id="kbm">Lihat daftar materi</button>`, exp: 8 + r.benar * 2, koin: r.benar ? 3 : 0, ke: "peta", lagi: s ? () => latih(b, lemah(m, R().A, b)) : null }); const k = R().$("#kbm"); if (k) k.onclick = () => materi(b); } }); }
+  /* latihan ingatan: materi yang waktunya diulang */
+  const jumlahUlang = m => ulang(m, R().A, R().hari()).length;
+  function ingatan() { const m = AL().M(), L = ulang(m, R().A, R().hari()).slice(0, 8), { layar, kepala } = R(); if (!L.length) { const n = Object.values(m.paham || {}).map(p => p.j).filter(Boolean).sort()[0]; return layar(`<div class="hal">${kepala("Memory Training")}<div class="kt"><h2>Tidak ada yang perlu diulang hari ini</h2><p>${n ? "Materi yang kamu pahami akan muncul lagi setelah 1, 3, lalu 7 hari, supaya tidak lupa." : "Pelajari materi di Adventure dulu. Setelah itu materinya muncul lagi di sini."}</p><button class="tb u" data-ke="peta" style="margin-top:12px">Ke Adventure</button></div></div>`); }
+    const soal = acak(L.flatMap(([b, c]) => soalKartu(b, c, L.length < 4 ? 2 : 1))), ingat = new Set(), lupa = new Set(); AL().tanya({ judul: "Memory Training", soal, ke: "lobi", yakin: true, a: { g: "siap", d: "taman" }, jawab: (ok, f, l, i) => (ok ? ingat : lupa).add(soal[i].bab + "-" + soal[i].mt), selesai: r => { const n = [...ingat].filter(k => !lupa.has(k)).length; AL().hasil({ m, judul: n === L.length ? "Great Memory!" : "Good Try!", kalah: !r.benar, teks: `Kamu masih ingat ${n} dari ${L.length} materi.${lupa.size ? " Yang terlupa muncul lagi besok." : ""}`, exp: 10 + r.benar * 5, koin: 3 + n * 2 }); } }); }
+  /* daftar kartu yang perlu dibaca lagi setelah gagal */
+  const perluBaca = L => { const u = [...new Map(L.filter(q => kartuSoal(q)).map(q => [q.bab + "-" + q.mt, q])).values()].slice(0, 4); return u.length ? `<div class="plb"><b>Baca lagi sebelum mencoba:</b>${u.map(q => `<button class="kecil" data-bc="${q.bab}-${q.mt}">${R().esc(kartuSoal(q).j)}</button>`).join("")}</div>` : ""; };
+  const pasangBaca = () => R().$$("[data-bc]").forEach(e => e.onclick = () => baca(...e.dataset.bc.split("-").map(Number)));
+  Object.assign(W.PAHAM, { isiKartu, teksKartu, bacakan, diam, tmbSuara, pasangSuara, sorot, petunjuk, jeda, soalKartu, belajar, materi, baca, latih, ingatan, jumlahUlang, meter, perluBaca, pasangBaca, kartuSoal });
+})(typeof window !== "undefined" ? window : globalThis);
