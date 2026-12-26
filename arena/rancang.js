@@ -5,7 +5,7 @@
   const TAB = { wajah: ["Wajah", [["kulit", "Warna kulit", 1], ["alis", "Alis"], ["pipi", "Pipi"], ["skala", "Tinggi badan"]]], rambut: ["Rambut", [["rambut", "Model rambut"], ["wr", "Warna rambut", 1]]], hias: ["Aksesori", [["hias", "Hiasan kepala"], ["hw", "Warna hiasan", 1], ["kaca", "Kacamata"]]], baju: ["Baju", [["motif", "Motif"], ["baju", "Warna baju", 1], ["strip", "Warna motif", 1], ["celana", "Celana", 1], ["sepatu", "Sepatu", 1]]], skill: ["Skill", []] };
   const daftar = k => k === "kulit" || k === "wr" ? U[k] : ["hw", "baju", "strip", "celana", "sepatu"].includes(k) ? U.warna : U[k];
   const aman = f => /^data:image\/(webp|png);base64,[\w+/=]+$/.test(f || "") ? f : "";
-  const foto = m => m && m.tokoh === "aku" ? aman(m.foto) || "tokoh/bima.png" : `tokoh/${TK.tokoh(m && m.tokoh).id}.png`;
+  const foto = m => m && m.tokoh === "aku" ? aman(m.foto) || "tokoh/bima.png" : TK.fotoTokoh(TK.tokoh(m && m.tokoh).id);
   function potret(m) { const P = R.panggung(); if (!P || !P.potret) return ""; try { return P.potret(R.alat.tokoh(m), "lambai", .4, .12, 132, 162, { muka: "senang", tinggi: 2.45, cy: 1.2 }).toDataURL("image/webp", .82); } catch (e) { return ""; } }
   /* layar perancang. m = murid (boleh belum tersimpan), selesai(rupa, foto) */
   function buka({ rupa, judul = "Rancang Tokohmu", tombol = "Pakai tokoh ini", batal, selesai }) { const r = TK.rapikan(rupa || TK.acakRupa()), m = { id: "rancang", tokoh: "aku", kostum: "awal", rupa: r }; let tab = "wajah";
