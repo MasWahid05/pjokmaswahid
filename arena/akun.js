@@ -1,0 +1,22 @@
+/* ID dan kata sandi murid.
+   Kata sandi buatan murid memuat huruf dan angka, lalu disimpan sebagai sidik 64 heksadesimal sehingga guru pun tidak bisa membacanya.
+   PIN 4 sampai 6 angka hanya berasal dari guru atau akun lama; sesudah masuk, murid wajib membuat kata sandinya sendiri. */
+(function (W) {
+  const idn = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 16), rapi = s => String(s || "").trim().toLowerCase(), angka = s => /^\d{4,6}$/.test(s);
+  const LEMAH = /^(abc123|abcd1234|a12345|a123456|qwerty\d*|sandi123|password\d*|rahasia\d*|bismillah\d*)$/;
+  async function kunci(mid, sandi) { const e = new TextEncoder(), k = await crypto.subtle.importKey("raw", e.encode(rapi(sandi)), "PBKDF2", false, ["deriveBits"]), b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: e.encode("arena/" + mid), iterations: 60000 }, k, 256); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  const bukti = async (mid, s) => angka(rapi(s)) ? rapi(s) : kunci(mid, s);
+  function salahId(id, L, m) { if (!/^[a-z0-9]{3,16}$/.test(id)) return "ID harus 3 sampai 16 huruf atau angka, tanpa spasi."; return L.some(x => x !== m && (x.idm === id || idn(x.nama) === id)) ? "ID itu sudah dipakai. Tambahkan angka atau kata lain." : ""; }
+  function salahSandi(s, id, nama) { s = rapi(s); if (s.length < 6 || s.length > 20) return "Kata sandi harus 6 sampai 20 karakter."; if (!/^[a-z0-9]+$/.test(s) || !/[a-z]/.test(s) || !/\d/.test(s)) return "Kata sandi harus campuran huruf dan angka, tanpa spasi."; const n = idn(nama); if (id && s.includes(id) || n.length > 2 && s.includes(n)) return "Jangan pakai nama atau ID-mu di dalam kata sandi. Teman mudah menebaknya."; return LEMAH.test(s) ? "Kata sandi itu terlalu mudah ditebak. Coba yang lain." : ""; }
+  const idGuru = (nama, L) => { const d = (idn(nama) || "murid").slice(0, 13); let i = d, n = 1; while (i.length < 3 || salahId(i, L)) i = d + ++n; return i; };
+  /* isian kata sandi dengan tombol lihat */
+  const isian = (n, label, baru) => `<label>${label}<span class="sdi"><input name="${n}" type="password" maxlength="20" autocomplete="${baru ? "new-password" : "current-password"}" autocapitalize="none" spellcheck="false" required><button type="button" class="lht" aria-pressed="false">Lihat</button></span></label>`;
+  const isianId = v => `<label>ID<input name="idm" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" value="${v || ""}" required></label>`;
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".lht"); if (!b) return; const i = b.previousElementSibling, t = i.type === "password"; i.type = t ? "text" : "password"; b.textContent = t ? "Tutup" : "Lihat"; b.setAttribute("aria-pressed", t); });
+  /* murid membuat ID dan kata sandinya sendiri; selesai() dipanggil setelah tersimpan */
+  function buat(m, selesai) { const R = W.ARENA, { layar, $, esc, S, pesan } = R, D = R.data(), OL = W.ONLINE.ada();
+    layar(`<div class="hal" style="max-width:480px"><header class="atas"><h1>Kata sandimu sendiri</h1></header><form class="kt isi" id="ksb"><p>Halo, ${esc(m.nama)}! Mulai sekarang akunmu hanya bisa dibuka dengan ID dan kata sandi buatanmu.</p>${m.idm ? `<p>ID-mu: <b>${esc(m.idm)}</b></p>` : isianId()}${isian("sandi", "Kata sandi baru", 1)}<p class="redup">Minimal 6 karakter, campuran huruf dan angka. Jangan beri tahu teman.</p><p class="salah" role="alert"></p><button class="tb u">Simpan</button></form></div>`);
+    $("#ksb").onsubmit = async e => { e.preventDefault(); const f = e.target, b = $(".u", f), s = t => { $(".salah", f).textContent = t; b.disabled = false; }, id = m.idm || idn(f.elements.idm.value) , sd = f.elements.sandi.value, x = (m.idm ? "" : rapi(f.elements.idm.value) !== id ? "ID hanya boleh berisi huruf dan angka, tanpa spasi." : salahId(id, R.semua(), m)) || salahSandi(sd, id, m.nama); if (x) return s(x); if (b.disabled) return; b.disabled = true;
+      try { const p = await kunci(m.id, sd); if (OL) { const y = await W.ONLINE.gantiSandi(D, m, m.idm ? "" : id, p); if (y) return s(y); } m.idm = id; m.pin = p; if (!OL) R.simpan(); } catch (y) { return s("Belum tersimpan. Periksa internet, lalu coba lagi."); } S.klik(); pesan("Kata sandi tersimpan. Ingat baik-baik, ya"); selesai(); }; }
+  W.AKUN = { idn, rapi, angka, kunci, bukti, salahId, salahSandi, idGuru, isian, isianId, buat };
+})(window);

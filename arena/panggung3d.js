@@ -573,6 +573,17 @@ Object.assign(_KULIT,{
   if(o.rambut==='belah'){kep.add(topi(.38,1.1),b(-.06,.4,.12,.3,.13,.22,w,.18),b(.17,.33,.2,.18,.09,.08,w,-.35))}
   if(o.rambut==='plontos')kep.add(topi(.33,1.0));
   if(o.rambut==='afro')for(let i=0;i<34;i++){const a=i*2.4,q=i/34,r=Math.sqrt(1-Math.pow(1-q*.85,2));kep.add(b(cos(a)*r*.43,.14+(1-q*.85)*.42,sin(a)*r*.33-.05,.17,.165,.16))}
+  /* rambut yang tetap tampak di bawah topi, supaya setiap model rambut berbeda walau memakai topi */
+  if(o.bawah==='cepak')[-1,1].forEach(s=>kep.add(b(s*.365,.1,.04,.035,.13,.09)));
+  if(o.bawah==='jabrik'){[-1,1].forEach(s=>[[.44,.16,1.15],[.45,.03,1.5],[.41,-.1,1.9]].forEach(([x,y,r])=>kep.add(taruh(bendaT(new T.ConeGeometry(.075,.24,10),w,.016),s*x,y,-.02,0,0,-s*r))));for(let i=-2;i<3;i++)kep.add(taruh(bendaT(new T.ConeGeometry(.055,.16,8),w,.014),i*.11,.15,.275-Math.abs(i)*.03,PI,0,i*.12))}
+  if(o.bawah==='ikal'){for(let i=0;i<13;i++){const a=PI*(-.12+i*1.24/12);kep.add(b(cos(a)*.41,.13-(i%2)*.09,-sin(a)*.27,.105,.1,.1))}for(let i=-1;i<2;i++)kep.add(b(i*.13,.165,.265,.075,.06,.05))}
+  if(o.bawah==='afro')for(let i=0;i<20;i++){const a=PI*(-.13+(i%10)*1.26/9);kep.add(b(cos(a)*(.5-(i>9)*.03),i>9?-.1:.11,-sin(a)*.32,.17,.165,.16))}
+  if(o.bawah==='mohawk'){if(o.hias==='topi')for(let i=0;i<5;i++)kep.add(taruh(bendaT(new T.ConeGeometry(.085,.3,10),w,.02),0,.6-Math.abs(i-1.8)*.035,.17-i*.1,.35-i*.22));else kep.add(b(0,.19,.265,.06,.075,.045))}
+  if(o.bawah==='belah'){kep.add(b(.13,.165,.255,.19,.065,.05,w,-.3),b(-.17,.185,.245,.12,.045,.045,w,.35));[-1,1].forEach(s=>kep.add(b(s*.375,.07,.03,.045,.17,.11)))}
+  if(o.bawah==='ekor')kep.add(b(.14,.175,.25,.16,.05,.045,w,-.3),b(-.15,.175,.25,.13,.045,.045,w,.35),b(.42,.12,-.16,.07,.075,.07,o.pita),b(.53,.02,-.16,.12,.13,.1,w,-.3),b(.57,-.2,-.15,.095,.2,.09,w,.12));
+  if(o.bawah==='sanggul'){kep.add(b(.13,.175,.25,.15,.05,.045,w,-.32),b(-.13,.175,.25,.15,.05,.045,w,.32));[-1,1].forEach(s=>kep.add(b(s*.41,.08,-.05,.05,.075,.07,o.pita),b(s*.52,.02,-.05,.135,.13,.125)))}
+  /* poni yang menembus topi diturunkan ke bawah lidah topi */
+  if(/^(topi|helm|baling)$/.test(o.hias||''))kep.children.forEach(c=>{if(c.position.y>.19&&c.position.y<.37&&c.position.z>.17){c.position.y=.165;c.position.z+=.035;c.scale.y*=.8}});
   AY=(/gondrong|ekor|kepang|kuncir|bob/.test(o.rambut)?kep.children.slice(nR).filter(q=>q.position.y<.34&&(Math.abs(q.position.x)>.3||q.position.z<-.1)):[]).map(q=>({q,p:q.position.clone(),r:q.rotation.clone(),s:Math.sign(Math.round(q.position.x*9))}));
   if(o.hias==='topi'){const c=bendaT(new T.SphereGeometry(.415,28,14,0,PI*2,0,PI*.4),o.hw,.024);c.scale.set(1,1.12,.84);c.position.y=.06;kep.add(c,taruh(bendaT(bulat(.28,.03,.21,20),o.hw,.02),0,.2,.33,.18),b(0,.53,0,.035,.03,.035,'#ffffff'))}
   if(o.hias==='telinga')[-1,1].forEach(s=>kep.add(taruh(bendaT(new T.ConeGeometry(.12,.24,12),o.hw,.018),s*.24,.5,.02,0,0,-s*.35),taruh(bendaT(new T.ConeGeometry(.06,.14,10),'#ffd3df',.004),s*.235,.48,.095,0,0,-s*.35)));
