@@ -23,7 +23,7 @@
   function level(exp) { let l = 1, e = exp | 0; while (e >= butuh(l)) { e -= butuh(l); l++; } return { l, isi: e, maks: butuh(l) }; }
   const BATAS = 400; // EXP harian dari layar; misi lapangan tidak dibatasi
   function beriExp(m, n, hari, lapangan) { if (m.hari !== hari) { m.hari = hari; m.expHari = 0; m.mainHari = 0; m.petiHari = 0; m.quest = {}; }
-    const d = lapangan ? n : Math.max(0, Math.min(n, BATAS - (m.expHari || 0))); m.exp += d; m.expSeason = (m.expSeason || 0) + d; if (!lapangan) m.expHari = (m.expHari || 0) + d; return d; }
+    const d = lapangan ? n : Math.max(0, Math.min(n, (W.ATUR ? W.ATUR.n("batasExp") : BATAS) - (m.expHari || 0))); m.exp += d; m.expSeason = (m.expSeason || 0) + d; if (!lapangan) m.expHari = (m.expHari || 0) + d; return d; }
   const resetSeason = total => Math.floor(total / 2);
   const SEASON = [{ n: "Preseason", t: "Pemanasan sebelum season pertama", akhir: "2027-01-03" }, { n: "Season 1: Rise of Speed", t: "Tema lari dan atletik", akhir: "2027-03-31" }, { n: "Season 2: Power of Unity", t: "Tema permainan tim", akhir: "2027-06-30" }];
   const season = i => SEASON[i] || { n: "Season " + i, t: "Tantangan baru", akhir: null };

@@ -39,7 +39,7 @@
 
   /* ================= layar ================= */
   const R = () => W.ARENA, AL = () => R().alat, M = () => AL().M(), T = () => R().data().tingkat, acak = a => W.SOAL.acak(a);
-  const skr = (m = M()) => kini(m, R().A, T()), main = (m = M()) => bolehMain(m, R().A, R().hari(), R().data().buka, T());
+  const skr = (m = M()) => kini(m, R().A, T()), main = (m = M()) => W.ATUR.jamBuka() && (!W.ATUR.n("belajarDulu") || bolehMain(m, R().A, R().hari(), R().data().buka, T()));
   const selangkah = m => { m.jalurH = R().hari(); };
   let lihat = null;
   /* kartu besar di lobby: satu petunjuk yang jelas, mulai dari mana */
@@ -59,7 +59,7 @@
     $$("[data-l]").forEach(e => e.onclick = () => { S.klik(); const [b, id] = e.dataset.l.split(":"); jalan(+b, id); }); }
   const KET = x => ({ awal: "Lima soal dari bab sebelumnya, sebagai bekal bab ini.", tebak: "Jawab menurut dugaanmu. Setelah belajar, kamu akan melihat apa yang berubah.", kasus: "Kejadian baru untuk tiap materi. Pakai alasannya, bukan hafalannya.", jelas: "Tulis atau ucapkan alasannya, lalu bandingkan dengan jawaban yang tepat.", sesudah: "Soal tes awal muncul lagi. Lihat apa yang sudah berubah di pikiranmu.", gerak: "Nilai enam gerakan: sudah benar atau masih salah?", lab: "Tebak dulu, coba sendiri, lalu simpulkan.", pelatih: "Pemainmu salah gerak. Cari bagian yang salah, lalu geser sampai benar.", ajar: "Temanmu bertanya kenapa. Pilih dan susun penjelasannya.", bs: "Delapan pernyataan. Kamu perlu 7 benar.", pasang: "Cocokkan istilah dengan artinya.", urut: "Susun langkah gerak dengan urut.", praktik: "Bergerak bersama tokohmu, lalu periksa apa yang kamu rasakan.", kuis: "Sepuluh soal dari semua materi bab ini.", kuat: "Bab ini tuntas kalau semua materinya sudah kamu pahami.", boss: "Pakai semua yang sudah kamu pelajari." })[x.id] || "";
   /* sebelum masuk ke langkah baru, potongan cerita yang baru terbuka diputar dulu */
-  const jalan = (b, id) => { lihat = b; W.CERITA ? W.CERITA.sebelum(b, id, () => masukLangkah(b, id)) : masukLangkah(b, id); };
+  const jalan = (b, id) => { if (W.ATUR.babTutup(b)) { lihat = b; layarJalur(); return R().pesan(`Bab ${b + 1} dibuka gurumu nanti`); } lihat = b; W.CERITA ? W.CERITA.sebelum(b, id, () => masukLangkah(b, id)) : masukLangkah(b, id); };
   function masukLangkah(b, id) { const m = M(), J = W.JALUR; J.asal = { b, id }; lihat = b; if (id[0] === "k" && /^k\d+$/.test(id)) return materi(b, +id.slice(1)); if (["tebak", "kasus", "jelas", "sesudah"].includes(id)) return W.TANGGA[id](b); if (id === "lab") return W.LAB.buka(b); if (id === "awal") return awal(b); if (id === "gerak") return gerak(b); if (id === "pelatih") return W.PELATIH.pelatih(b); if (id === "ajar") return W.PELATIH.ajari(b); if (id === "praktik") return W.BADAN.praktik(b); if (id === "kuat") return PH.latih(b, PH.lemah(m, R().A, b)); if (id === "boss" && !R().data().buka && !PH.siapBoss(m, R().A, b)) return PH.materi(b, true); R().panggil.TAHAP[id](b); }
   const lanjut = () => { const k = skr(); lihat = null; k ? jalan(k.b, k.x.id) : W.CERITA ? W.CERITA.penutup(layarJalur) : layarJalur(); };
   const simpanMateri = (m, b, c) => { selangkah(m); if (c + 1 >= R().A[b].materi.length) { delete (m.lanjut ??= {})[b]; m.tahap[b + "belajar"] = Math.max(m.tahap[b + "belajar"] || 0, 3); AL().catat(m, "tahap"); } else (m.lanjut ??= {})[b] = c + 1; };
