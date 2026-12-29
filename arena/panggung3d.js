@@ -2722,7 +2722,9 @@ if(o.kar9)KR9.kepala(kep,o,k);{const ki=new T.Group();while(kep.children.length)
   gerak(HD9.L,HD9.gyh);
   /* ---- tiap langkah: benda mengikuti tokoh, efek mengikuti waktu ---- */
   const ada={};let kini='',pu9=0;
-  function efek(dt){const w=HD9.waktu(),o=st.o||{},id=o.hidup&&!st.jeda&&!(PT&&PT.on)&&w.n&&/^gy_/.test(w.n)&&w.gy!==undefined?w.n.slice(3):'';
+  /* memberi tahu pemutar suara: gaya yang sedang dimainkan, waktunya, letak bola, dan tinggi lompatan */
+  const vb9=V();function saat9(dt,w,o){if(!API.saat)return;const h=!!o.hidup,n=h&&w.n?w.n:'',b=!h&&bl&&bl.visible?bl.getWorldPosition(vb9):null,g=G[st.g]||{};API.saat({n,t:w.t||0,d:n&&HD9.L[n]?HD9.L[n].d:1,dt,hidup:h,jeda:!!(st.jeda||st.lambat),g:st.g,nama:st.nama,tg:st.t,T:g.T||{loncat:1.9,lompat:2.1,lompatjauh:3}[st.g]||2,bola:b?[b.x,b.y,b.z]:null,y:utama.g.position.y})}
+  function efek(dt){saat9(dt,HD9.waktu(),st.o||{});const w=HD9.waktu(),o=st.o||{},id=o.hidup&&!st.jeda&&!(PT&&PT.on)&&w.n&&/^gy_/.test(w.n)&&w.gy!==undefined?w.n.slice(3):'';
    if(id!==kini){if(ada[kini])ada[kini].g.visible=false;kini=id;pu9=0}if(!id)return;const D9=hidupG[id];if(!D9)return;
    let b=ada[id];if(D9.b&&!b){b=ada[id]=D9.b();sc.add(b.g)}const d=D9.d,t=w.t,u=t/d,q=utama.g,s=utama.skala,ul=u<pu9;if(ul)pu9=0;
    if(b){b.g.visible=true;b.g.position.set(q.position.x,0,q.position.z);b.g.scale.setScalar(s);b.g.updateMatrixWorld(true);const lo=v=>b.g.worldToLocal(v),m=Math.min(1,t/.3,(d-t)/.3);b.up({u,t,dt,a:API.tenang?1:jepit(m<1?m*(1.35-.35*m):1),L:lo(FX.tg('L')),R:lo(FX.tg('R')),K:lo(FX.kepala()),B:lo(FX.tengah()),kaki:lo(q.localToWorld(utama.L.kk.clone())),Y:q.position.y/s})}

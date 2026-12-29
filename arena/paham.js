@@ -77,5 +77,5 @@
   /* daftar kartu yang perlu dibaca lagi setelah gagal */
   const perluBaca = L => { const u = [...new Map(L.filter(q => kartuSoal(q)).map(q => [q.bab + "-" + q.mt, q])).values()].slice(0, 4); return u.length ? `<div class="plb"><b>Baca lagi sebelum mencoba:</b>${u.map(q => `<button class="kecil" data-bc="${q.bab}-${q.mt}">${R().esc(kartuSoal(q).j)}</button>`).join("")}</div>` : ""; };
   const pasangBaca = () => R().$$("[data-bc]").forEach(e => e.onclick = () => baca(...e.dataset.bc.split("-").map(Number)));
-  Object.assign(W.PAHAM, { isiKartu, teksKartu, bacakan, diam, tmbSuara, pasangSuara, sorot, petunjuk, jeda, soalKartu, belajar, materi, baca, latih, ingatan, jumlahUlang, antreUlang, soalUlang, meter, perluBaca, pasangBaca, kartuSoal });
+  Object.assign(W.PAHAM, { bersuara: () => !!(rekam || bicara), isiKartu, teksKartu, bacakan, diam, tmbSuara, pasangSuara, sorot, petunjuk, jeda, soalKartu, belajar, materi, baca, latih, ingatan, jumlahUlang, antreUlang, soalUlang, meter, perluBaca, pasangBaca, kartuSoal });
 })(typeof window !== "undefined" ? window : globalThis);
