@@ -1,0 +1,8 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06223d"><title>PENJASKU Arena</title>
+<style>body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#06223d;color:#fff;font:700 17px/1.5 Nunito,system-ui,sans-serif;text-align:center}main{padding:24px;max-width:380px}svg{width:92px}h1{font-size:26px;line-height:1.2;margin:18px 0 8px}p{margin:0 0 20px;color:#cfe2f5}button{background:#ffc91f;color:#06223d;border:0;border-radius:10px;font:inherit;font-weight:800;min-height:52px;padding:0 28px}#s{margin:16px 0 0;font-size:15px}</style></head>
+<body><main><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 5v10q0 9-12 13Q4 26 4 17V7z" fill="#ffc91f"/><path d="M18 7l-7 10h5l-2 8 8-11h-5z" fill="#06223d"/></svg><h1>Internet mati</h1><p>Arena perlu internet. Periksa Wi-Fi atau kuota data. Begitu internet kembali, Arena terbuka sendiri.</p><button id="c">Coba sekarang</button><p id="s" role="status">Menunggu internet...</p></main>
+<script>
+var ya=0,sibuk=false,t;
+function cek(){if(sibuk)return;sibuk=true;clearTimeout(t);var a=new AbortController(),b=setTimeout(function(){a.abort()},8000);fetch("sinyal.txt?"+Date.now(),{cache:"no-store",signal:a.signal}).then(function(r){return r.ok?r.text():""}).then(function(x){ya=x.trim()==="ok"?ya+1:0},function(){ya=0}).then(function(){clearTimeout(b);sibuk=false;if(ya>1)return location.reload();document.getElementById("s").textContent=ya?"Internet kembali, membuka Arena...":"Menunggu internet...";t=setTimeout(cek,ya?1000:3000)})}
+document.getElementById("c").onclick=cek;addEventListener("online",cek);cek();
+</script></body></html>

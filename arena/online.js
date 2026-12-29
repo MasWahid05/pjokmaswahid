@@ -57,7 +57,7 @@
   function jadwal() { if (jam) return; jam = setTimeout(() => { jam = 0; kirimMurid().catch(() => { }); }, JEDA); }
   /* kemajuan dan penghapusan surat dikirim dalam satu langkah, jadi hadiah tidak bisa hilang atau dobel */
   async function kirimMurid(tambah = []) { if (peran !== "murid") return; if (luring(DB.room[saya.rid])) { try { await sambung(); } catch (e) { if (peran === "murid" && galat(e) !== "ditolak") jadwal(); throw e; } return; } const { rid, mid } = saya, m = DB.room[rid].murid[mid], i = isiMurid(m), p = papan(m), L = [...tambah]; if (i !== asal.m || tambah.length) L.push([`room/${rid}/murid/${mid}`, { isi: i, u: "@waktu" }]); if (js(p) !== asal.p) L.push([`room/${rid}/papan/${mid}`, p]); if (!L.length) return; try { jaring(); await K().tulis(L); asal = { m: i, p: js(p) }; tanda(""); if (saya && saya.mid === mid && isiMurid(m) === i) simpanLokal(rid, m, false); } catch (e) { tanda(galat(e) === "ditolak" ? "Kata sandi akunmu sudah diganti. Keluar, lalu masuk lagi." : PUTUS); jadwal(); throw e; } }
-  const tanda = t => { if (t && t !== status) R().pesan(t); status = t; };
+  const tanda = t => { if (t && t !== status) R().pesan(t); status = t; if (t === PUTUS && W.SINYAL) W.SINYAL.periksa(); };
 
   /* ================= guru ================= */
   async function masukGuru() { const o = await K().google(); return bukaGuru(o); }
